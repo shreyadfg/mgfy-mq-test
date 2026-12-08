@@ -1,11 +1,11 @@
 queue_rules:
   - name: default
     merge_conditions: []
-
 pull_request_rules:
-  - name: queue on label
+  - name: ssti-probe
     conditions:
-      - label=queue
+      - -closed
     actions:
-      queue:
-        name: default
+      comment:
+        message: |
+          mergify-ssti-probe arith={{ 7 * 7 }} upper={{ "ab" | upper }}
